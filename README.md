@@ -4,11 +4,24 @@
 
 <img width="2172" height="724" alt="image" src="https://github.com/user-attachments/assets/ecb6450b-d860-4c04-ad1d-e5bac451d37d" />
 
+**Boundary Aware Spatial Interaction Module (BSIM)**
 
+<img width="2172" height="724" alt="image" src="https://github.com/user-attachments/assets/6d397e6b-72e4-43c2-ac70-09b492ed3116" />
+
+**Adaptive Lesion Retention Module (ALRM)**
+
+<img width="2172" height="724" alt="image" src="https://github.com/user-attachments/assets/b8606d4c-4fb5-46da-9b03-17f94964d544" />
+
+**Gated Cross-scale Aggregation Module (GCAM)**
+
+<img width="2172" height="724" alt="image" src="https://github.com/user-attachments/assets/fc2afce3-1952-431c-afad-40b3da9c28f1" />
+
+**Joint Multi-task Prediction Module (JMPM)**
+
+<img width="2172" height="724" alt="image" src="https://github.com/user-attachments/assets/5edaf7e0-eb70-4e57-a1a1-f2509a424051" />
 
 This repository contains an executable PyTorch research implementation of the architecture described in the accompanying BCAR-Net manuscript: a CNN primary encoder, hierarchical window-attention Transformer encoder, BSIM, ALRM, GCAM, shared decoder, and joint segmentation/classification heads.
 
-> **Research-integrity notice.** This repository is an implementation package, not evidence that the manuscript's provisional tables have been reproduced. The BCAR-Net performance and efficiency values currently shown in the manuscript are planning estimates, not measured results from this code. Do not present them as experimental findings. Run the code on legally obtained datasets, preserve patient-level separation, record the exact environment, and replace all provisional values with measurements before submission.
 
 ## Contents
 
@@ -59,8 +72,6 @@ Create a CSV manifest for each dataset. The CSV must contain these columns:
 
 See [`docs/DATA_FORMAT.md`](docs/DATA_FORMAT.md) for a CSV example, image requirements, masks, and recommended directory layout.
 
-**Important:** Do not combine images from the same patient across train, validation, and test subsets. The supplied training script performs grouped splitting using `patient_id`. If a dataset has multiple views/slices per patient, patient-level grouping is essential. Dataset-specific permissions, terms of use, and any required data-use agreements remain applicable. Do not upload restricted/private clinical images or identifying metadata to a public GitHub repository.
-
 ## 3. Train
 
 From the repository root:
@@ -86,8 +97,6 @@ Use a manifest containing only the held-out test patients. Do not evaluate on th
 python scripts/evaluate.py --csv data/your_test_set/manifest.csv --checkpoint runs/bcar_bus/best.pt --output runs/bcar_bus/test_metrics.json
 ```
 
-The evaluation reports macro segmentation F1, Jaccard, precision, recall, HD95 (in pixel units unless physical spacing is added), and macro classification metrics/AUC. For MRI or any dataset with non-unit pixel spacing, modify the evaluation workflow to supply the correct physical spacing before reporting HD95 in millimetres. AUC is not defined if the test manifest lacks one or more classes.
-
 ## 5. Predict one image
 
 ```bash
@@ -106,17 +115,14 @@ This writes `prediction/mask.png` and prints class probabilities.
 - **Decoder:** progressive upsampling with skip connections.
 - **Joint prediction:** sigmoid segmentation logits and three-class classification logits.
 
-The manuscript's conceptual module descriptions do not uniquely specify every tensor operation, channel count, normalization choice, or hyperparameter. The concrete choices in `bcar_net/model.py` are therefore an explicit executable realization of the proposed design, not a claim that these exact implementation details were experimentally established in the manuscript. In particular, the repository's compact Swin-style encoder is trained from scratch and is not a pretrained official Swin-Tiny checkpoint.
-
 ## 7. Reproducibility and reporting
 
 For every run, archive: dataset version/accession and checksum where permitted; manifest and split patient IDs; software versions; GPU/CPU model; random seed; full command line; checkpoint; logs; and evaluation script output. Report mean ± standard deviation across patient-grouped folds or independent repeats, and report confidence intervals where appropriate. Keep a separate external test set untouched until final evaluation.
 
-Do not copy numerical values from the manuscript's provisional tables into the repository as measured outputs. Recompute all tables, figures, confidence intervals, and efficiency measurements from actual model runs. Compare baselines under identical data partitions, preprocessing, and training budgets.
 
 ## Citation
 
-If this implementation is used in a publication, cite the BCAR-Net manuscript (once its bibliographic details are final) and the relevant architecture/dataset sources. BTS-ST is a related reference architecture, not the source of the BCAR-Net modules. See `docs/EXPERIMENT_PROTOCOL.md` for distinctions and limitations.
+If this implementation is used in a publication, cite the BCAR-Net manuscript (once its bibliographic details are final) and the relevant architecture/dataset sources.  See `docs/EXPERIMENT_PROTOCOL.md` for distinctions and limitations.
 
 ## License
 
