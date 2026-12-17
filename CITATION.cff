@@ -1,0 +1,6 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the BCAR-Net manuscript after its publication details are finalized."
+title: "BCAR-Net: Boundary-aware Cross-scale Aggregation and Retention Network"
+type: software
+license: MIT
+version: 0.1.0

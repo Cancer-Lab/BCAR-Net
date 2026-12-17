@@ -1,0 +1,20 @@
+{
+  "image_size": 224,
+  "input_channels": 1,
+  "num_classes": 3,
+  "class_mapping": {"normal": 0, "benign": 1, "malignant": 2},
+  "cnn_base_channels": 32,
+  "swin_embedding_channels": 48,
+  "swin_window_size": 7,
+  "optimizer": "SGD",
+  "learning_rate": 0.01,
+  "momentum": 0.9,
+  "weight_decay": 0.0001,
+  "batch_size": 4,
+  "epochs": 100,
+  "lr_scheduler": "ReduceLROnPlateau",
+  "scheduler_patience": 4,
+  "scheduler_factor": 0.2,
+  "loss": "Dice + label-smoothed cross entropy",
+  "label_smoothing": 0.05
+}
