@@ -2,6 +2,10 @@
 
 **Boundary-aware Cross-scale Aggregation and Retention Network for breast tumour segmentation and classification**
 
+<img width="2172" height="724" alt="image" src="https://github.com/user-attachments/assets/ecb6450b-d860-4c04-ad1d-e5bac451d37d" />
+
+
+
 This repository contains an executable PyTorch research implementation of the architecture described in the accompanying BCAR-Net manuscript: a CNN primary encoder, hierarchical window-attention Transformer encoder, BSIM, ALRM, GCAM, shared decoder, and joint segmentation/classification heads.
 
 > **Research-integrity notice.** This repository is an implementation package, not evidence that the manuscript's provisional tables have been reproduced. The BCAR-Net performance and efficiency values currently shown in the manuscript are planning estimates, not measured results from this code. Do not present them as experimental findings. Run the code on legally obtained datasets, preserve patient-level separation, record the exact environment, and replace all provisional values with measurements before submission.
